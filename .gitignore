@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Rust build artifacts
+rust/csv_engine/target/
+
+# Packaged VSIX files
+*.vsix
+
+# Large local test datasets (keep sample_sales.csv for npm test)
+sample.csv
+sample_sales.csv
+sample.bck.csv
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.env
+.vscode

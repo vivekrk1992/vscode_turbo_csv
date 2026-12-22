@@ -1,0 +1,56 @@
+{
+  "name": "turbo-csv",
+  "displayName": "TurboCSV — Fast Rust CSV Preview & Analyzer",
+  "description": "High-performance Rust-powered CSV preview, column profiler, and HiDPI chart viewer for VS Code.",
+  "version": "0.2.2",
+  "publisher": "VivekKarunakaran",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "simpleCsvPreview.openPreview",
+        "title": "TurboCSV: Preview Table",
+        "icon": "$(table)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "simpleCsvPreview.openPreview",
+          "when": "resourceExtname == .csv || resourceLangId == csv",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "simpleCsvPreview.openPreview",
+          "when": "resourceExtname == .csv",
+          "group": "navigation"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "simpleCsvPreview.tableEditor",
+        "displayName": "TurboCSV Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.csv"
+          }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

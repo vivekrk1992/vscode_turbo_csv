@@ -1,0 +1,6 @@
+.vscode/**
+.gitignore
+test/**
+sample*.csv
+rust/csv_engine/target/**
+*.vsix
